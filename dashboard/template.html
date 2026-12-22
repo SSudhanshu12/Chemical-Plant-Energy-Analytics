@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemical Plant Energy Analytics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,sans-serif;color:#213644;background:#f1f5f6;font-size:14px}
+header{background:#163b43;color:white;padding:28px max(24px,calc((100% - 1160px)/2));}header p{margin:6px 0 0;color:#c9dfdc}h1{font-size:29px;margin:4px 0}h2{font-size:16px;margin:0 0 14px}main{max-width:1200px;margin:auto;padding:24px}
+.filters{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}.filters label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:650}.filters select,.filters button{font:inherit;background:white;border:1px solid #cbd7d9;padding:9px 12px;border-radius:7px;color:#213644}.filters button{cursor:pointer}.filters .caption{margin-left:auto;color:#587078}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card,.panel{background:white;border:1px solid #dce5e5;border-radius:10px;padding:18px}.card .label{font-size:12px;color:#52686c}.card strong{display:block;font-size:27px;font-weight:650;margin:6px 0 2px;font-variant-numeric:tabular-nums}.card small{color:#617479}.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.bar-row{display:grid;grid-template-columns:95px 1fr 82px;align-items:center;gap:9px;margin:15px 0}.bar-track{height:14px;background:#eef4f3;border-radius:4px;overflow:hidden}.bar{height:100%;background:#197f76;border-radius:4px}.num{text-align:right;font-variant-numeric:tabular-nums;font-size:12px}.muted{font-size:12px;color:#62777b}.trend{height:184px;display:flex;align-items:stretch;gap:7px;padding:10px 0 0}.month{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:5px}.month .v{font-size:10px;text-align:center}.month .col{background:#3b8b83;width:80%;min-height:2px;border-radius:4px 4px 0 0}.month .m{font-size:10px;color:#5b7276}.table-panel{margin-top:14px;overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{padding:12px 9px;text-align:right;border-bottom:1px solid #e7eded;font-variant-numeric:tabular-nums}th{font-size:11px;color:#52686c}td:first-child,th:first-child{text-align:left}
+footer{color:#536e72;padding:14px 0;font-size:12px;line-height:1.6}.tag{font-size:12px;color:#d3e7e2;letter-spacing:.04em}
+@media(max-width:770px){main{padding:14px}.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.card strong{font-size:22px}.filters .caption{margin-left:0}.bar-row{grid-template-columns:80px 1fr 72px}}
+</style></head>
+<body><header><div class="tag">OPERATIONS ANALYTICS / 2025</div><h1>Chemical plant energy performance</h1><p>Simulated operating data • Three independent production areas and shared utility overhead</p></header>
+<main><div class="filters"><label>Production area<select id="unit"><option>All areas</option><option>Reactor</option><option>Distillation</option><option>Dryer</option><option>Utilities</option></select></label><label>Reporting month<select id="month"><option value="All months">All months</option></select></label><button id="reset" type="button">Reset filters</button><span id="scope" class="caption"></span></div>
+<section id="kpis" class="kpis" aria-label="Key performance indicators"></section>
+<div class="charts"><section class="panel"><h2>Energy intensity by area (GJ/t)</h2><div id="intensity" role="img" aria-label="Energy intensity by area chart"></div><p class="muted">Utilities do not produce output; intensity is not applicable. Compare each line against its own baseline.</p></section><section class="panel"><h2>Utility cost by area (₹ lakh)</h2><div id="cost" role="img" aria-label="Utility cost by area chart"></div></section><section class="panel" style="grid-column:1/-1"><h2>Monthly energy intensity (GJ/t)</h2><div id="trend" class="trend" role="img" aria-label="Monthly energy intensity chart"></div><p class="muted">Monthly trend follows the area filter, but always displays the full year.</p></section></div>
+<section class="panel table-panel"><h2>Area performance</h2><table><thead><tr><th>Area</th><th>On-spec tonnes</th><th>Energy GJ</th><th>GJ/t</th><th>Cost (₹ lakh)</th><th>Partial CO₂ (t)</th><th>On-spec rate</th></tr></thead><tbody id="table"></tbody></table></section>
+<footer>Illustrative tariffs and energy factors; partial CO₂ includes natural gas and purchased electricity only (excludes purchased steam and other sources). Total intensity includes non-overlapping common overhead when all areas are selected. This is a simulated case study, not a verified plant audit or measured savings. This browser dashboard is not a Power BI report.</footer></main>
+<script>
+const records=/* DATA */[];
+const unit=document.getElementById('unit'),month=document.getElementById('month');
+const allMonths=[...new Set(records.map(x=>x.month))];allMonths.forEach(m=>month.add(new Option(m,m)));
+const fmt=(n,d=0)=>n===null?'N/A':n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sum=rows=>rows.reduce((a,r)=>a.map((v,i)=>v+r.v[i]),[0,0,0,0,0,0]);
+const ratio=(a,b)=>b?a/b:null;
+const group=(rows,k)=>[...new Set(rows.map(r=>r[k]))].map(key=>[key,sum(rows.filter(r=>r[k]===key))]);
+function drawBars(el,values,precision){
+ const maximum=Math.max(1,...values.map(x=>x[1]||0));
+ el.innerHTML=values.map(([key,val])=>'<div class="bar-row"><span>'+key+'</span><div class="bar-track"><div class="bar" style="width:'+((val||0)/maximum*100)+'%"></div></div><span class="num">'+fmt(val,precision)+'</span></div>').join('');
+}
+function render(){
+ const filtered=records.filter(r=>(unit.value==='All areas'||r.unit===unit.value)&&(month.value==='All months'||r.month===month.value));
+ const a=sum(filtered),by=group(filtered,'unit');document.getElementById('scope').textContent=unit.value+' / '+month.value;
+ const cards=[['On-spec output',fmt(a[0])+' t','Independent production areas'],['Total energy',fmt(a[2])+' GJ','Purchased / supplied energy'],['Energy intensity',fmt(ratio(a[2],a[0]),2),'GJ per on-spec tonne'],['Utility cost','₹ '+fmt(a[3]/100000,1)+' L','Illustrative tariffs'],['Partial CO₂',fmt(a[4],1)+' t','Electricity + natural gas only'],['On-spec rate',a[1]?fmt(a[0]/a[1]*100,1)+'%':'N/A','Weighted by gross production']];
+ document.getElementById('kpis').innerHTML=cards.map(c=>'<article class="card"><div class="label">'+c[0]+'</div><strong>'+c[1]+'</strong><small>'+c[2]+'</small></article>').join('');
+ drawBars(document.getElementById('intensity'),by.map(([k,v])=>[k,ratio(v[2],v[0])]),2);
+ drawBars(document.getElementById('cost'),by.map(([k,v])=>[k,v[3]/100000]),1);
+ const monthly=group(records.filter(r=>unit.value==='All areas'||r.unit===unit.value),'month').map(([k,v])=>[k,ratio(v[2],v[0])]);
+ const max=Math.max(1,...monthly.map(x=>x[1]||0));
+ document.getElementById('trend').innerHTML=monthly.map(([k,v])=>'<div class="month"><div class="v">'+fmt(v,2)+'</div><div class="col" style="height:'+((v||0)/max*130)+'px"></div><div class="m">'+k.slice(5)+'</div></div>').join('');
+ document.getElementById('table').innerHTML=by.map(([k,v])=>'<tr><td>'+k+'</td><td>'+fmt(v[0])+'</td><td>'+fmt(v[2])+'</td><td>'+fmt(ratio(v[2],v[0]),2)+'</td><td>'+fmt(v[3]/100000,1)+'</td><td>'+fmt(v[4],1)+'</td><td>'+(v[1]?fmt(v[0]/v[1]*100,1)+'%':'N/A')+'</td></tr>').join('');
+}
+unit.onchange=month.onchange=render;document.getElementById('reset').onclick=()=>{unit.selectedIndex=0;month.selectedIndex=0;render()};render();
+</script></body></html>

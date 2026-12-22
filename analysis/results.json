@@ -1,0 +1,397 @@
+{
+  "record_check": [
+    {
+      "records": 1460,
+      "first_day": "2025-01-01",
+      "last_day": "2025-12-31"
+    }
+  ],
+  "unit_check": [
+    {
+      "unit": "Distillation",
+      "records": 365,
+      "days": 365
+    },
+    {
+      "unit": "Dryer",
+      "records": 365,
+      "days": 365
+    },
+    {
+      "unit": "Reactor",
+      "records": 365,
+      "days": 365
+    },
+    {
+      "unit": "Utilities",
+      "records": 365,
+      "days": 365
+    }
+  ],
+  "overall_kpis": [
+    {
+      "output_t": 78094.63,
+      "energy_gj": 148243.999582,
+      "intensity_gj_t": 1.8982611170832102,
+      "cost_inr": 146384326.37399998,
+      "partial_co2_t": 5848.9871566,
+      "on_spec_rate": 0.9578463435227719,
+      "line_downtime_hr": 1062.07
+    }
+  ],
+  "unit_summary": [
+    {
+      "unit": "Distillation",
+      "output_t": 26262.49,
+      "energy_gj": 66093.541948,
+      "intensity_gj_t": 2.5166517701862996,
+      "cost_inr": 58046045.786,
+      "cost_per_t": 2210.2262879871632,
+      "partial_co2_t": 1424.4104535,
+      "on_spec_rate": 0.968715592370963,
+      "downtime_hr": 344.74
+    },
+    {
+      "unit": "Dryer",
+      "output_t": 23887.03,
+      "energy_gj": 48490.025438,
+      "intensity_gj_t": 2.02997297855782,
+      "cost_inr": 52222303.076,
+      "cost_per_t": 2186.220014627185,
+      "partial_co2_t": 2843.5738246,
+      "on_spec_rate": 0.9583308927426595,
+      "downtime_hr": 356.39
+    },
+    {
+      "unit": "Reactor",
+      "output_t": 27945.11,
+      "energy_gj": 31298.672564,
+      "intensity_gj_t": 1.120005344906497,
+      "cost_inr": 32177784.118,
+      "cost_per_t": 1151.4638560377825,
+      "partial_co2_t": 1295.0149145999999,
+      "on_spec_rate": 0.9474463463364705,
+      "downtime_hr": 360.94
+    },
+    {
+      "unit": "Utilities",
+      "output_t": 0.0,
+      "energy_gj": 2361.759632,
+      "intensity_gj_t": null,
+      "cost_inr": 3938193.394,
+      "cost_per_t": null,
+      "partial_co2_t": 285.9879639,
+      "on_spec_rate": null,
+      "downtime_hr": 0.0
+    }
+  ],
+  "monthly_summary": [
+    {
+      "month": "2025-01",
+      "output_t": 6665.49,
+      "energy_gj": 12907.384485999999,
+      "intensity_gj_t": 1.9364494562290244,
+      "cost_inr": 12728793.382,
+      "partial_co2_t": 509.7479711
+    },
+    {
+      "month": "2025-02",
+      "output_t": 6043.1,
+      "energy_gj": 12147.525942,
+      "intensity_gj_t": 2.0101480931972002,
+      "cost_inr": 11956129.014,
+      "partial_co2_t": 477.909075
+    },
+    {
+      "month": "2025-03",
+      "output_t": 6658.4,
+      "energy_gj": 13847.644426,
+      "intensity_gj_t": 2.079725523549201,
+      "cost_inr": 13590462.762,
+      "partial_co2_t": 541.6763562
+    },
+    {
+      "month": "2025-04",
+      "output_t": 6359.62,
+      "energy_gj": 13214.494954,
+      "intensity_gj_t": 2.077874928690708,
+      "cost_inr": 12992114.548,
+      "partial_co2_t": 520.8291789
+    },
+    {
+      "month": "2025-05",
+      "output_t": 6603.63,
+      "energy_gj": 13406.915692,
+      "intensity_gj_t": 2.0302342335957646,
+      "cost_inr": 13183817.003999999,
+      "partial_co2_t": 525.7774498
+    },
+    {
+      "month": "2025-06",
+      "output_t": 6363.32,
+      "energy_gj": 12336.039344,
+      "intensity_gj_t": 1.9386168452945949,
+      "cost_inr": 12179685.208,
+      "partial_co2_t": 488.4242369
+    },
+    {
+      "month": "2025-07",
+      "output_t": 6656.55,
+      "energy_gj": 12398.674194,
+      "intensity_gj_t": 1.862627666584041,
+      "cost_inr": 12246391.338,
+      "partial_co2_t": 488.07674499999996
+    },
+    {
+      "month": "2025-08",
+      "output_t": 6619.74,
+      "energy_gj": 11647.638703999999,
+      "intensity_gj_t": 1.7595311453319917,
+      "cost_inr": 11553810.718,
+      "partial_co2_t": 460.9970922
+    },
+    {
+      "month": "2025-09",
+      "output_t": 6442.32,
+      "energy_gj": 11228.01968,
+      "intensity_gj_t": 1.7428534565187697,
+      "cost_inr": 11144210.93,
+      "partial_co2_t": 444.0290515
+    },
+    {
+      "month": "2025-10",
+      "output_t": 6700.94,
+      "energy_gj": 11511.659728,
+      "intensity_gj_t": 1.71791714714652,
+      "cost_inr": 11441010.496,
+      "partial_co2_t": 458.5385922
+    },
+    {
+      "month": "2025-11",
+      "output_t": 6357.85,
+      "energy_gj": 11299.486412,
+      "intensity_gj_t": 1.7772496067066696,
+      "cost_inr": 11211531.554,
+      "partial_co2_t": 448.4145306
+    },
+    {
+      "month": "2025-12",
+      "output_t": 6623.67,
+      "energy_gj": 12298.51602,
+      "intensity_gj_t": 1.856752528432123,
+      "cost_inr": 12156369.42,
+      "partial_co2_t": 484.56687719999996
+    }
+  ],
+  "cost_mix": [
+    {
+      "electricity_cost": 47577571.533999994,
+      "steam_cost": 62505012.6,
+      "gas_cost": 30269390.2,
+      "water_cost": 6032352.04
+    }
+  ],
+  "high_intensity_days": [
+    {
+      "date": "2025-05-03",
+      "unit": "Distillation",
+      "intensity_gj_t": 3.136,
+      "baseline_gj_t": 2.517,
+      "downtime_hr": 5.66
+    },
+    {
+      "date": "2025-04-07",
+      "unit": "Reactor",
+      "intensity_gj_t": 1.377,
+      "baseline_gj_t": 1.12,
+      "downtime_hr": 5.12
+    },
+    {
+      "date": "2025-02-12",
+      "unit": "Dryer",
+      "intensity_gj_t": 2.487,
+      "baseline_gj_t": 2.03,
+      "downtime_hr": 5.97
+    },
+    {
+      "date": "2025-01-13",
+      "unit": "Dryer",
+      "intensity_gj_t": 2.445,
+      "baseline_gj_t": 2.03,
+      "downtime_hr": 6.69
+    },
+    {
+      "date": "2025-02-15",
+      "unit": "Distillation",
+      "intensity_gj_t": 3.028,
+      "baseline_gj_t": 2.517,
+      "downtime_hr": 3.63
+    },
+    {
+      "date": "2025-04-12",
+      "unit": "Reactor",
+      "intensity_gj_t": 1.344,
+      "baseline_gj_t": 1.12,
+      "downtime_hr": 4.25
+    },
+    {
+      "date": "2025-04-04",
+      "unit": "Dryer",
+      "intensity_gj_t": 2.423,
+      "baseline_gj_t": 2.03,
+      "downtime_hr": 2.51
+    },
+    {
+      "date": "2025-03-16",
+      "unit": "Distillation",
+      "intensity_gj_t": 2.999,
+      "baseline_gj_t": 2.517,
+      "downtime_hr": 3.35
+    },
+    {
+      "date": "2025-06-22",
+      "unit": "Reactor",
+      "intensity_gj_t": 1.335,
+      "baseline_gj_t": 1.12,
+      "downtime_hr": 5.83
+    },
+    {
+      "date": "2025-05-05",
+      "unit": "Reactor",
+      "intensity_gj_t": 1.332,
+      "baseline_gj_t": 1.12,
+      "downtime_hr": 4.08
+    },
+    {
+      "date": "2025-04-23",
+      "unit": "Reactor",
+      "intensity_gj_t": 1.327,
+      "baseline_gj_t": 1.12,
+      "downtime_hr": 2.88
+    },
+    {
+      "date": "2025-01-01",
+      "unit": "Dryer",
+      "intensity_gj_t": 2.396,
+      "baseline_gj_t": 2.03,
+      "downtime_hr": 5.52
+    },
+    {
+      "date": "2025-03-19",
+      "unit": "Dryer",
+      "intensity_gj_t": 2.391,
+      "baseline_gj_t": 2.03,
+      "downtime_hr": 1.62
+    },
+    {
+      "date": "2025-04-24",
+      "unit": "Dryer",
+      "intensity_gj_t": 2.391,
+      "baseline_gj_t": 2.03,
+      "downtime_hr": 2.27
+    },
+    {
+      "date": "2025-03-05",
+      "unit": "Distillation",
+      "intensity_gj_t": 2.942,
+      "baseline_gj_t": 2.517,
+      "downtime_hr": 2.01
+    },
+    {
+      "date": "2025-03-13",
+      "unit": "Reactor",
+      "intensity_gj_t": 1.303,
+      "baseline_gj_t": 1.12,
+      "downtime_hr": 2.26
+    },
+    {
+      "date": "2025-06-02",
+      "unit": "Dryer",
+      "intensity_gj_t": 2.357,
+      "baseline_gj_t": 2.03,
+      "downtime_hr": 5.29
+    },
+    {
+      "date": "2025-03-23",
+      "unit": "Dryer",
+      "intensity_gj_t": 2.354,
+      "baseline_gj_t": 2.03,
+      "downtime_hr": 0.98
+    },
+    {
+      "date": "2025-05-04",
+      "unit": "Distillation",
+      "intensity_gj_t": 2.917,
+      "baseline_gj_t": 2.517,
+      "downtime_hr": 1.9
+    },
+    {
+      "date": "2025-05-25",
+      "unit": "Reactor",
+      "intensity_gj_t": 1.298,
+      "baseline_gj_t": 1.12,
+      "downtime_hr": 2.1
+    },
+    {
+      "date": "2025-04-19",
+      "unit": "Reactor",
+      "intensity_gj_t": 1.297,
+      "baseline_gj_t": 1.12,
+      "downtime_hr": 1.08
+    },
+    {
+      "date": "2025-03-21",
+      "unit": "Distillation",
+      "intensity_gj_t": 2.911,
+      "baseline_gj_t": 2.517,
+      "downtime_hr": 0.93
+    },
+    {
+      "date": "2025-03-21",
+      "unit": "Dryer",
+      "intensity_gj_t": 2.346,
+      "baseline_gj_t": 2.03,
+      "downtime_hr": 2.89
+    },
+    {
+      "date": "2025-03-29",
+      "unit": "Distillation",
+      "intensity_gj_t": 2.906,
+      "baseline_gj_t": 2.517,
+      "downtime_hr": 1.21
+    },
+    {
+      "date": "2025-03-29",
+      "unit": "Dryer",
+      "intensity_gj_t": 2.344,
+      "baseline_gj_t": 2.03,
+      "downtime_hr": 0.48
+    },
+    {
+      "date": "2025-03-07",
+      "unit": "Distillation",
+      "intensity_gj_t": 2.902,
+      "baseline_gj_t": 2.517,
+      "downtime_hr": 0.93
+    },
+    {
+      "date": "2025-03-12",
+      "unit": "Distillation",
+      "intensity_gj_t": 2.9,
+      "baseline_gj_t": 2.517,
+      "downtime_hr": 1.03
+    },
+    {
+      "date": "2025-03-25",
+      "unit": "Dryer",
+      "intensity_gj_t": 2.339,
+      "baseline_gj_t": 2.03,
+      "downtime_hr": 1.02
+    }
+  ],
+  "steam_scenario": [
+    {
+      "scenario_cost_avoidance_inr": 3125250.63
+    }
+  ]
+}

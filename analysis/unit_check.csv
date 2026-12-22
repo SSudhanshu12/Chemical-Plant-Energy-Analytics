@@ -1,0 +1,5 @@
+unit,records,days
+Distillation,365,365
+Dryer,365,365
+Reactor,365,365
+Utilities,365,365

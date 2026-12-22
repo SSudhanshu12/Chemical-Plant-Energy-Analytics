@@ -1,0 +1,13 @@
+// Import data/plant_metrics.csv; rename the table PlantMetrics.
+// Create each line as a separate measure. Format On-spec Rate as Percentage.
+
+// Total volume from independent production areas.
+On-spec Tonnes = SUM(PlantMetrics[on_spec_t])
+Gross Tonnes = SUM(PlantMetrics[gross_t])
+Energy GJ = SUM(PlantMetrics[energy_gj])
+Energy Intensity = DIVIDE([Energy GJ], [On-spec Tonnes])
+Utility Cost INR = SUM(PlantMetrics[cost_inr])
+Utility Cost Lakh = DIVIDE([Utility Cost INR], 100000)
+Partial CO2 Tonnes = SUM(PlantMetrics[partial_co2_t])
+On-spec Rate = DIVIDE([On-spec Tonnes], [Gross Tonnes])
+Line Downtime Hours = SUM(PlantMetrics[downtime_hr])
